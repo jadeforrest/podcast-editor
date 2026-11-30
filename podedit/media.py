@@ -75,6 +75,7 @@ def parse_probe(path: Path, data: dict) -> Probe:
                  int(video.get("width", 0)), int(video.get("height", 0)), fps, round(offset, 4))
 
 
+# pragma: no mutate start -- runs ffprobe (see CLAUDE.md, Mutation testing)
 def probe(path: Path) -> Probe:
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", str(path)],
@@ -83,6 +84,7 @@ def probe(path: Path) -> Probe:
     return parse_probe(path, json.loads(out))
 
 
+# pragma: no mutate end
 def offset_filter(offset: float) -> str:
     """Filter prefix that puts a file's audio on its video's timeline (see Probe.audio_offset)."""
     if offset > 0.0005:
@@ -92,6 +94,7 @@ def offset_filter(offset: float) -> str:
     return ""
 
 
+# pragma: no mutate block -- runs ffmpeg; everything below to the end of the file (see CLAUDE.md, Mutation testing)
 def decode_audio(path: Path, rate: int = 16000, offset: float = 0.0, channels: int = 1) -> np.ndarray:
     """Decode a file's audio to float32 at `rate` (interleaved if `channels` > 1), aligned to its video."""
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-i", str(path), "-vn", "-af", f"{offset_filter(offset)}anull",

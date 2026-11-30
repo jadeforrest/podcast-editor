@@ -42,6 +42,7 @@ def test_check_and_render_refusal(make_episode, capsys):
     assert "Not rendering" in capsys.readouterr().err
 
 
+@pytest.mark.ffmpeg
 def test_render_command(make_episode, media_dir, monkeypatch, capsys):
     t = transcript(CAMS)
     ep = make_episode(t, md_without(t, "um "))
@@ -110,6 +111,7 @@ def fake_whisper(audio, model, language):
                                     {"word": " world.", "start": 2.0, "end": 2.6}]}]}
 
 
+@pytest.mark.ffmpeg
 def test_transcribe_pipeline(tmp_path, media_dir, monkeypatch, capsys):
     monkeypatch.setattr(transcribe, "run_whisper", fake_whisper)
     ep = Episode(tmp_path / "ep")
@@ -136,6 +138,7 @@ def test_transcribe_pipeline(tmp_path, media_dir, monkeypatch, capsys):
     assert "Hello," in ep.transcript_md.read_text()
 
 
+@pytest.mark.ffmpeg
 def test_carry_over_refuses_if_words_changed(tmp_path, media_dir, monkeypatch):
     monkeypatch.setattr(transcribe, "run_whisper", fake_whisper)
     ep = Episode(tmp_path / "ep")
@@ -149,6 +152,7 @@ def test_carry_over_refuses_if_words_changed(tmp_path, media_dir, monkeypatch):
         transcribe.write_outputs(ep, t, force=False)
 
 
+@pytest.mark.ffmpeg
 def test_camera_paired_with_mic_and_silent_camera(tmp_path, media_dir, monkeypatch):
     seen = []
     monkeypatch.setattr(transcribe, "run_whisper", lambda audio, m, l: seen.append(len(audio)) or fake_whisper(0, 0, 0))

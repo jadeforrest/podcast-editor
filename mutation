@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Mutation testing (the slow pass): ./mutation [mutant names...]   (see CLAUDE.md, "Mutation testing")
+# Runs mutmut over the files listed in pyproject.toml [tool.mutmut], incrementally (only mutants whose function
+# or covering tests changed are re-run), then writes reports/mutation/results.txt and per-file scores to
+# reports/mutation/summary.txt. Delete reports/mutation/ for a cold run.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$here"
+if [[ ! -x .venv/bin/mutmut ]]; then
+  [[ -x .venv/bin/python ]] || python3.12 -m venv .venv
+  .venv/bin/pip install -q -r requirements-dev.txt
+fi
+# Never let a mutant near the real episodes: point the data home at an empty, throwaway directory.
+# (tests/conftest.py also redirects every test to a tmp home; this covers module-import time too.)
+PODEDIT_HOME="$(mktemp -d -t podedit-mutation)"
+export PODEDIT_HOME
+export HYPOTHESIS_PROFILE=mutation  # tests/conftest.py: no deadline, fixed examples
+trap 'rm -rf "$PODEDIT_HOME"' EXIT
+mkdir -p reports/mutation
+status=0
+.venv/bin/mutmut run "$@" || status=$?
+.venv/bin/mutmut results --all true > reports/mutation/results.txt
+.venv/bin/python tools/mutation_summary.py reports/mutation/results.txt | tee reports/mutation/summary.txt
+exit "$status"

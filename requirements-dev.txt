@@ -3,3 +3,4 @@ pytest
 pytest-cov
 hypothesis
 lizard
+mutmut==3.9.0

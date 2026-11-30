@@ -111,6 +111,7 @@ def setup_episode(tmp_path, media_dir, tracks, files):
     (CAMS, ["a.mp4", "b.mp4"], "single", (320, 240)),
     (AUDIO_ONLY, ["c.wav"], "side-by-side", (640, 360)),
 ])
+@pytest.mark.ffmpeg
 def test_render_end_to_end(tmp_path, media_dir, tracks, files, layout, expect_size):
     ep, t = setup_episode(tmp_path, media_dir, tracks, files)
     plan = rnd.plan_edit(t, md_without(t, "um "))
@@ -122,6 +123,7 @@ def test_render_end_to_end(tmp_path, media_dir, tracks, files, layout, expect_si
     assert not (ep.work_dir / "edited-audio.f32").exists()
 
 
+@pytest.mark.ffmpeg
 def test_failed_ffmpeg_raises(tmp_path):
     with pytest.raises(SystemExit, match="ffmpeg failed"):
         rnd.run_ffmpeg(["-i", str(tmp_path / "missing.mp4"), str(tmp_path / "o.mp4")], 1.0, "x")
@@ -151,6 +153,7 @@ def frame_top_is_black(path, t):
     return max(raw) < 40
 
 
+@pytest.mark.ffmpeg
 def test_render_switches_to_whoever_is_talking(tmp_path, media_dir):
     ep, t = setup_episode(tmp_path, media_dir, CAMS, ["a.mp4", "b.mp4"])
     t["words"] = [{"id": 0, "speaker": "a", "text": "hello", "start": 0.0, "end": 1.8},
@@ -211,6 +214,7 @@ def av_offsets(path, n_events):
     return flashes[:n_events], onsets[:n_events]
 
 
+@pytest.mark.ffmpeg
 def test_av_sync_survives_many_cuts(tmp_path, media_dir):
     """Cut out several arbitrary stretches; every flash must still coincide with its beep."""
     ep, _ = setup_episode(tmp_path, media_dir, [], ["sync.mp4"])
@@ -236,6 +240,7 @@ def mean_luma(path, t):
     return sum(raw) / len(raw)
 
 
+@pytest.mark.ffmpeg
 def test_audio_only_render_shows_the_cover(tmp_path, media_dir):
     """Mutation gap: the cover picture's input options were never exercised by a real render."""
     ep, t = setup_episode(tmp_path, media_dir, AUDIO_ONLY, ["c.wav"])
@@ -246,6 +251,7 @@ def test_audio_only_render_shows_the_cover(tmp_path, media_dir):
     assert abs(p.duration - plan.kept_seconds) < 0.1 and mean_luma(out, plan.kept_seconds / 2) > 100  # letterboxed white square; black is 16
 
 
+@pytest.mark.ffmpeg
 def test_cut_audio_fades_at_every_splice(tmp_path, media_dir):
     """Mutation gap: a continuous tone cut in two must dip to silence at the splice (no click)."""
     import numpy as np
@@ -259,6 +265,7 @@ def test_cut_audio_fades_at_every_splice(tmp_path, media_dir):
     assert np.abs(a[k - 2:k + 2]).max() < 0.01 < np.abs(a[k - 2000:k - 1000]).max()
 
 
+@pytest.mark.ffmpeg
 def test_cut_audio_survives_cutting_the_ending(tmp_path, media_dir):
     """Regression: once the last kept sample is read the pipe is closed; ffmpeg's broken pipe isn't a failure."""
     import numpy as np

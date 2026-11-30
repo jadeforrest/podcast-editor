@@ -8,3 +8,6 @@ coverage.json
 # Media lives in $PODEDIT_HOME (default ~/Movies/podcast-editor); never commit it here
 /episodes/
 /templates/
+
+# Mutation testing sandbox and reports (./mutation)
+/reports/

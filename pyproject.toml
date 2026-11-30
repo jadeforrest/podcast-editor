@@ -1,0 +1,45 @@
+# Tool configuration only; the project is run from its venv (see ./pod), not installed as a package.
+
+[tool.mutmut]
+# Mutation testing (slow pass). Run it with ./mutation; see CLAUDE.md "Mutation testing" for the baseline.
+#
+# Mutated: the pure logic an edit's correctness rests on -- markdown/edit diffing and alignment (doc, align, text),
+# deletions -> cut lists -> frame-exact keep ranges (edl, render.plan_edit/sample_ranges), cut-point analysis
+# (analysis), the edited-video clock (timeline), camera shots (shots), audio splicing (splice), ffprobe parsing
+# (media), loudness math (loudness), and the ffmpeg filter graph incl. intro/outro assembly (render.build_graph).
+#
+# Excluded, and why:
+# - cli.py: argparse wiring and orchestration over file I/O; its tests are integration-shaped.
+# - paths.py: the episode folder layout and $PODEDIT_HOME lookup. A mutant here could aim a test at the real
+#   episodes in ~/Movies/podcast-editor, so it is never mutated.
+# - Inside mutated files, functions that run ffmpeg/ffprobe, call Whisper, or read/write episode files sit inside
+#   `# pragma: no mutate` regions (render.cut_audio onward, media.probe/decode_audio, loudness.measure/track_gains,
+#   transcribe.build and its file/model helpers). Their only tests are the ffmpeg-marked ones skipped below, so
+#   their mutants would measure nothing but "no tests".
+source_paths = ["podedit"]
+only_mutate = [
+    "podedit/align.py",
+    "podedit/analysis.py",
+    "podedit/doc.py",
+    "podedit/edl.py",
+    "podedit/loudness.py",
+    "podedit/media.py",
+    "podedit/render.py",
+    "podedit/shots.py",
+    "podedit/splice.py",
+    "podedit/text.py",
+    "podedit/timeline.py",
+    "podedit/transcribe.py",
+]
+# The sandbox (copy of podedit/ + tests/, mutated) lives under the gitignored reports/. It holds no media:
+# episodes and templates live in $PODEDIT_HOME, which ./mutation points at an empty temp dir.
+mutants_dir = "reports/mutation/mutants"
+also_copy = ["pytest.ini", "tools"]
+pytest_add_cli_args_test_selection = ["tests/"]
+# Tests that encode/decode media with ffmpeg (~0.5-2 s each, subprocesses) are left out. Tests that only ffprobe
+# the tiny session fixtures stay in: they are the ones covering the intro/outro graph code.
+pytest_add_cli_args = ["-m", "not ffmpeg", "-p", "no:cacheprovider"]
+# Generous on purpose: a timeout counts as a kill, so a tight limit hides survivors.
+# CPU-time limit per mutant = (its tests' measured time + timeout_constant) * timeout_multiplier * 2.
+timeout_multiplier = 15.0
+timeout_constant = 5.0

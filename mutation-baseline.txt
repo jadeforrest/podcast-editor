@@ -1,0 +1,461 @@
+# Mutation baseline: cold ./mutation run, 2026-11-30, mutmut 3.9.0, on the 12 files in pyproject.toml [tool.mutmut].
+# Per-file scores and reading notes are in CLAUDE.md. Lines: mutant name: status (survived / no tests / suspicious).
+# Show one with: .venv/bin/mutmut show <name>
+podedit.shots.x_choose_shots__mutmut_2: survived
+podedit.shots.x_choose_shots__mutmut_5: survived
+podedit.shots.x_choose_shots__mutmut_25: survived
+podedit.shots.x_choose_shots__mutmut_26: survived
+podedit.shots.x_choose_shots__mutmut_27: survived
+podedit.shots.x_crop_x_expr__mutmut_13: survived
+podedit.media.x_standard_rate__mutmut_9: survived
+podedit.media.x_standard_rate__mutmut_12: survived
+podedit.media.x_parse_rate__mutmut_8: survived
+podedit.media.x_finite__mutmut_9: survived
+podedit.media.x_parse_probe__mutmut_73: survived
+podedit.media.x_parse_probe__mutmut_116: survived
+podedit.media.x_offset_filter__mutmut_1: survived
+podedit.media.x_offset_filter__mutmut_5: survived
+podedit.edl.x_describe_problem__mutmut_21: survived
+podedit.edl.x_describe_problem__mutmut_22: survived
+podedit.edl.x_describe_problem__mutmut_23: survived
+podedit.edl.x_describe_problem__mutmut_28: survived
+podedit.edl.x_describe_problem__mutmut_29: survived
+podedit.edl.x_describe_problem__mutmut_30: survived
+podedit.edl.x_describe_problem__mutmut_31: survived
+podedit.edl.x_describe_problem__mutmut_54: survived
+podedit.edl.x_plan_deletions__mutmut_14: survived
+podedit.edl.x_run_removal__mutmut_21: survived
+podedit.edl.x_run_removal__mutmut_33: survived
+podedit.edl.x_gap_removals__mutmut_19: survived
+podedit.analysis.x_frame_db__mutmut_8: survived
+podedit.analysis.x_frame_db__mutmut_10: survived
+podedit.analysis.x_frame_db__mutmut_12: survived
+podedit.analysis.x_frame_db__mutmut_19: survived
+podedit.analysis.x_frame_db__mutmut_29: survived
+podedit.analysis.x_frame_db__mutmut_31: survived
+podedit.analysis.x_levels__mutmut_2: survived
+podedit.analysis.x_levels__mutmut_4: survived
+podedit.analysis.x_levels__mutmut_7: survived
+podedit.analysis.x_levels__mutmut_11: survived
+podedit.analysis.x_levels__mutmut_12: survived
+podedit.analysis.x_levels__mutmut_24: survived
+podedit.analysis.x_levels__mutmut_30: survived
+podedit.analysis.x_quiet_threshold__mutmut_10: survived
+podedit.analysis.x_quiet_runs__mutmut_4: survived
+podedit.analysis.x_quiet_runs__mutmut_9: survived
+podedit.analysis.x_best_quiet__mutmut_8: survived
+podedit.analysis.x_best_quiet__mutmut_18: survived
+podedit.analysis.x_best_quiet__mutmut_24: survived
+podedit.analysis.x_best_quiet__mutmut_43: survived
+podedit.analysis.x_best_quiet__mutmut_44: survived
+podedit.analysis.x_cut_dict__mutmut_37: survived
+podedit.analysis.x_cut_dict__mutmut_39: survived
+podedit.analysis.x_boundary_windows__mutmut_8: survived
+podedit.analysis.x_compute_cuts__mutmut_5: survived
+podedit.analysis.x_compute_cuts__mutmut_11: survived
+podedit.analysis.x_peak_db__mutmut_7: survived
+podedit.analysis.x_peak_db__mutmut_10: survived
+podedit.analysis.x_peak_db__mutmut_16: survived
+podedit.analysis.x_peak_db__mutmut_20: survived
+podedit.analysis.x_peak_db__mutmut_21: survived
+podedit.analysis.x_peak_db__mutmut_25: survived
+podedit.analysis.x_has_twin__mutmut_1: survived
+podedit.analysis.x_has_twin__mutmut_2: survived
+podedit.analysis.x_has_twin__mutmut_10: survived
+podedit.analysis.x_drop_reason__mutmut_12: survived
+podedit.analysis.x_drop_reason__mutmut_14: survived
+podedit.analysis.x_drop_reason__mutmut_30: survived
+podedit.analysis.x_drop_reason__mutmut_31: survived
+podedit.analysis.x_drop_reason__mutmut_32: survived
+podedit.align.x_lcs_pairs__mutmut_4: survived
+podedit.align.x_lcs_pairs__mutmut_6: survived
+podedit.align.x_lcs_pairs__mutmut_9: survived
+podedit.align.x_lcs_pairs__mutmut_40: survived
+podedit.align.x_lcs_pairs__mutmut_75: survived
+podedit.align.x_pairs_to_opcodes__mutmut_21: survived
+podedit.align.x_pairs_to_opcodes__mutmut_22: survived
+podedit.align.x_opcodes__mutmut_11: survived
+podedit.align.x_opcodes__mutmut_26: survived
+podedit.align.x_opcodes__mutmut_30: survived
+podedit.align.x_opcodes__mutmut_31: survived
+podedit.align.x_opcodes__mutmut_34: survived
+podedit.align.x_opcodes__mutmut_38: survived
+podedit.align.x_opcodes__mutmut_51: survived
+podedit.render.x_video_fps__mutmut_7: survived
+podedit.render.x_big_cut_problems__mutmut_5: survived
+podedit.render.x_big_cut_problems__mutmut_7: survived
+podedit.render.x_big_cut_problems__mutmut_11: survived
+podedit.render.x_big_cut_problems__mutmut_12: survived
+podedit.render.x_big_cut_problems__mutmut_16: survived
+podedit.render.x_big_cut_problems__mutmut_26: survived
+podedit.render.x_big_cut_problems__mutmut_29: survived
+podedit.render.x_big_cut_problems__mutmut_32: survived
+podedit.render.x_big_cut_problems__mutmut_33: survived
+podedit.render.x_big_cut_problems__mutmut_34: survived
+podedit.render.x_big_cut_problems__mutmut_35: survived
+podedit.render.x_big_cut_problems__mutmut_37: survived
+podedit.render.x_big_cut_problems__mutmut_46: survived
+podedit.render.x_big_cut_problems__mutmut_49: survived
+podedit.render.x_big_cut_problems__mutmut_50: survived
+podedit.render.x_big_cut_problems__mutmut_53: survived
+podedit.render.x_big_cut_problems__mutmut_54: survived
+podedit.render.x_big_cut_problems__mutmut_56: survived
+podedit.render.x_big_cut_problems__mutmut_57: survived
+podedit.render.x_big_cut_problems__mutmut_58: survived
+podedit.render.x_plan_edit__mutmut_33: survived
+podedit.render.x_plan_edit__mutmut_37: survived
+podedit.render.x_plan_edit__mutmut_41: survived
+podedit.render.x_plan_edit__mutmut_53: survived
+podedit.render.x_plan_edit__mutmut_58: survived
+podedit.render.x_plan_edit__mutmut_60: survived
+podedit.render.x_even__mutmut_5: survived
+podedit.render.x_even__mutmut_6: survived
+podedit.render.x_choose_cameras__mutmut_19: survived
+podedit.render.x_select_expr__mutmut_3: survived
+podedit.render.xǁGraphǁadd_input__mutmut_3: survived
+podedit.render.xǁGraphǁadd_input__mutmut_4: survived
+podedit.render.x_still_video__mutmut_3: survived
+podedit.render.x_still_video__mutmut_4: survived
+podedit.render.x_still_video__mutmut_7: survived
+podedit.render.x_still_video__mutmut_8: survived
+podedit.render.x_still_video__mutmut_9: survived
+podedit.render.x_still_video__mutmut_10: survived
+podedit.render.x_still_video__mutmut_11: survived
+podedit.render.x_still_video__mutmut_12: survived
+podedit.render.x_still_video__mutmut_13: survived
+podedit.render.x_still_video__mutmut_15: survived
+podedit.render.x_still_video__mutmut_16: survived
+podedit.render.x_still_video__mutmut_17: survived
+podedit.render.x_still_video__mutmut_18: survived
+podedit.render.x_still_video__mutmut_19: survived
+podedit.render.x_still_video__mutmut_20: survived
+podedit.render.x_still_video__mutmut_21: survived
+podedit.render.x_still_video__mutmut_24: survived
+podedit.render.x_still_video__mutmut_25: survived
+podedit.render.x_still_video__mutmut_26: survived
+podedit.render.x_still_video__mutmut_27: survived
+podedit.render.x_still_video__mutmut_28: survived
+podedit.render.x_still_video__mutmut_29: survived
+podedit.render.x_still_video__mutmut_30: survived
+podedit.render.x_still_video__mutmut_31: survived
+podedit.render.x_still_video__mutmut_32: survived
+podedit.render.x_still_video__mutmut_38: survived
+podedit.render.x_still_video__mutmut_39: survived
+podedit.render.x_still_video__mutmut_40: survived
+podedit.render.x_still_video__mutmut_42: survived
+podedit.render.x_still_video__mutmut_43: survived
+podedit.render.x_still_video__mutmut_44: survived
+podedit.render.x_still_video__mutmut_45: survived
+podedit.render.x_still_video__mutmut_46: survived
+podedit.render.x_still_video__mutmut_47: survived
+podedit.render.x_still_video__mutmut_51: survived
+podedit.render.x_still_video__mutmut_56: survived
+podedit.render.x_camera_inputs__mutmut_15: survived
+podedit.render.x_camera_inputs__mutmut_18: survived
+podedit.render.x_tiled_video__mutmut_15: survived
+podedit.render.x_tiled_video__mutmut_18: survived
+podedit.render.x_tiled_video__mutmut_25: survived
+podedit.render.x_tiled_video__mutmut_26: survived
+podedit.render.x_tiled_video__mutmut_28: survived
+podedit.render.x_tiled_video__mutmut_29: survived
+podedit.render.x_tiled_video__mutmut_30: survived
+podedit.render.x_tiled_video__mutmut_31: survived
+podedit.render.x_tiled_video__mutmut_32: survived
+podedit.render.x_tiled_video__mutmut_33: survived
+podedit.render.x_tiled_video__mutmut_34: survived
+podedit.render.x_speaker_video__mutmut_6: survived
+podedit.render.x_speaker_video__mutmut_10: survived
+podedit.render.x_speaker_video__mutmut_11: survived
+podedit.render.x_speaker_video__mutmut_30: survived
+podedit.render.x_speaker_video__mutmut_31: survived
+podedit.render.x_main_video__mutmut_1: survived
+podedit.render.x_main_video__mutmut_2: survived
+podedit.render.x_segment_chains__mutmut_2: survived
+podedit.render.x_segment_chains__mutmut_3: survived
+podedit.render.x_segment_chains__mutmut_4: survived
+podedit.render.x_segment_chains__mutmut_5: survived
+podedit.render.x_segment_chains__mutmut_6: survived
+podedit.render.x_segment_chains__mutmut_7: survived
+podedit.render.x_segment_chains__mutmut_8: survived
+podedit.render.x_segment_chains__mutmut_9: survived
+podedit.render.x_segment_chains__mutmut_10: survived
+podedit.render.x_segment_chains__mutmut_12: survived
+podedit.render.x_segment_chains__mutmut_13: survived
+podedit.render.x_segment_chains__mutmut_14: survived
+podedit.render.x_segment_chains__mutmut_18: survived
+podedit.render.x_build_graph__mutmut_6: survived
+podedit.render.x_build_graph__mutmut_7: survived
+podedit.render.x_build_graph__mutmut_15: survived
+podedit.render.x_build_graph__mutmut_35: survived
+podedit.render.x_build_graph__mutmut_38: survived
+podedit.render.x_build_graph__mutmut_39: survived
+podedit.render.x_build_graph__mutmut_40: survived
+podedit.render.x_build_graph__mutmut_41: survived
+podedit.render.x_build_graph__mutmut_42: survived
+podedit.render.x_build_graph__mutmut_43: survived
+podedit.render.x_build_graph__mutmut_44: survived
+podedit.render.x_build_graph__mutmut_45: survived
+podedit.render.x_build_graph__mutmut_46: survived
+podedit.render.x_build_graph__mutmut_47: survived
+podedit.render.x_build_graph__mutmut_48: survived
+podedit.render.x_build_graph__mutmut_49: survived
+podedit.render.x_build_graph__mutmut_50: survived
+podedit.render.x_build_graph__mutmut_51: survived
+podedit.render.x_build_graph__mutmut_52: survived
+podedit.render.x_build_graph__mutmut_53: survived
+podedit.render.x_build_graph__mutmut_54: survived
+podedit.render.x_build_graph__mutmut_55: survived
+podedit.render.x_build_graph__mutmut_56: survived
+podedit.render.x_build_graph__mutmut_57: survived
+podedit.render.x_build_graph__mutmut_58: survived
+podedit.render.x_build_graph__mutmut_59: survived
+podedit.render.x_build_graph__mutmut_60: survived
+podedit.render.x_build_graph__mutmut_61: survived
+podedit.render.x_build_graph__mutmut_62: survived
+podedit.render.x_build_graph__mutmut_63: survived
+podedit.render.x_build_graph__mutmut_64: survived
+podedit.render.x_build_graph__mutmut_65: survived
+podedit.render.x_build_graph__mutmut_66: survived
+podedit.render.x_build_graph__mutmut_67: survived
+podedit.render.x_build_graph__mutmut_85: survived
+podedit.render.x_build_graph__mutmut_87: survived
+podedit.render.x_encoder_args__mutmut_1: survived
+podedit.render.x_encoder_args__mutmut_2: survived
+podedit.render.x_encoder_args__mutmut_5: survived
+podedit.render.x_encoder_args__mutmut_6: survived
+podedit.render.x_encoder_args__mutmut_7: survived
+podedit.render.x_encoder_args__mutmut_8: survived
+podedit.render.x_encoder_args__mutmut_9: survived
+podedit.render.x_encoder_args__mutmut_10: survived
+podedit.render.x_encoder_args__mutmut_11: survived
+podedit.render.x_encoder_args__mutmut_12: survived
+podedit.render.x_encoder_args__mutmut_15: survived
+podedit.render.x_encoder_args__mutmut_16: survived
+podedit.render.x_encoder_args__mutmut_17: survived
+podedit.render.x_encoder_args__mutmut_18: survived
+podedit.render.x_encoder_args__mutmut_19: survived
+podedit.render.x_encoder_args__mutmut_20: survived
+podedit.render.x_encoder_args__mutmut_21: survived
+podedit.render.x_gain_filter__mutmut_4: survived
+podedit.render.x_gain_filter__mutmut_5: survived
+podedit.render.x_gain_filter__mutmut_6: survived
+podedit.render.x_mix_command__mutmut_2: survived
+podedit.render.x_mix_command__mutmut_6: survived
+podedit.render.x_mix_command__mutmut_7: survived
+podedit.render.x_mix_command__mutmut_14: survived
+podedit.render.x_mix_command__mutmut_15: survived
+podedit.render.x_mix_command__mutmut_16: survived
+podedit.render.x_mix_command__mutmut_17: survived
+podedit.render.x_mix_command__mutmut_18: survived
+podedit.render.x_mix_command__mutmut_19: survived
+podedit.render.x_mix_command__mutmut_20: survived
+podedit.render.x_mix_command__mutmut_21: survived
+podedit.render.x_mix_command__mutmut_26: survived
+podedit.render.x_mix_command__mutmut_32: survived
+podedit.render.x_mix_command__mutmut_34: survived
+podedit.render.x_mix_command__mutmut_38: survived
+podedit.render.x_mix_command__mutmut_39: survived
+podedit.render.x_mix_command__mutmut_40: survived
+podedit.render.x_mix_command__mutmut_48: survived
+podedit.render.x_mix_command__mutmut_50: survived
+podedit.render.x_mix_command__mutmut_52: survived
+podedit.render.x_mix_command__mutmut_59: survived
+podedit.render.x_mix_command__mutmut_60: survived
+podedit.render.x_mix_command__mutmut_65: survived
+podedit.render.x_mix_command__mutmut_66: survived
+podedit.render.x_mix_command__mutmut_67: survived
+podedit.render.x_mix_command__mutmut_68: survived
+podedit.render.x_mix_command__mutmut_69: survived
+podedit.render.x_mix_command__mutmut_70: survived
+podedit.render.x_mix_command__mutmut_71: survived
+podedit.render.x_mix_command__mutmut_72: survived
+podedit.render.x_mix_command__mutmut_73: survived
+podedit.render.x_mix_command__mutmut_74: survived
+podedit.loudness.x_speech_frames__mutmut_8: survived
+podedit.loudness.x_speech_level__mutmut_3: suspicious
+podedit.loudness.x_speech_level__mutmut_6: survived
+podedit.loudness.x_speech_level__mutmut_8: survived
+podedit.loudness.x_speech_level__mutmut_14: survived
+podedit.loudness.x_speech_level__mutmut_24: survived
+podedit.loudness.x_speech_level__mutmut_28: survived
+podedit.doc.x_timestamp__mutmut_4: survived
+podedit.doc.x_timestamp__mutmut_7: survived
+podedit.doc.x_timestamp__mutmut_8: survived
+podedit.doc.x_starts_paragraph__mutmut_20: survived
+podedit.doc.x_starts_paragraph__mutmut_26: survived
+podedit.doc.x_starts_paragraph__mutmut_27: survived
+podedit.doc.x_starts_paragraph__mutmut_28: survived
+podedit.doc.x_starts_paragraph__mutmut_29: survived
+podedit.doc.x_starts_paragraph__mutmut_32: survived
+podedit.doc.x_starts_paragraph__mutmut_34: survived
+podedit.doc.x_starts_paragraph__mutmut_35: survived
+podedit.doc.x_paragraph_starts__mutmut_14: survived
+podedit.doc.x_render_markdown__mutmut_35: survived
+podedit.doc.x_render_markdown__mutmut_37: survived
+podedit.doc.x_ignored_text__mutmut_1: survived
+podedit.doc.x_ignored_text__mutmut_2: survived
+podedit.doc.x_ignored_text__mutmut_8: survived
+podedit.doc.x_ignored_text__mutmut_13: survived
+podedit.doc.x_ignored_text__mutmut_14: survived
+podedit.doc.x_ignored_text__mutmut_16: survived
+podedit.doc.x_ignored_text__mutmut_19: survived
+podedit.doc.x_segments__mutmut_18: survived
+podedit.doc.x_segments__mutmut_22: survived
+podedit.doc.x_segments__mutmut_28: survived
+podedit.doc.x_segments__mutmut_31: survived
+podedit.doc.x_apply_opcodes__mutmut_14: survived
+podedit.doc.x_apply_opcodes__mutmut_15: survived
+podedit.doc.x_apply_opcodes__mutmut_16: survived
+podedit.doc.x_apply_opcodes__mutmut_17: survived
+podedit.doc.x_apply_opcodes__mutmut_18: survived
+podedit.doc.x_apply_opcodes__mutmut_19: survived
+podedit.doc.x_apply_opcodes__mutmut_24: survived
+podedit.doc.x_apply_opcodes__mutmut_25: survived
+podedit.doc.x_apply_opcodes__mutmut_26: survived
+podedit.doc.x_apply_opcodes__mutmut_27: survived
+podedit.doc.x_apply_opcodes__mutmut_28: survived
+podedit.doc.x_apply_opcodes__mutmut_31: survived
+podedit.doc.x_apply_opcodes__mutmut_42: survived
+podedit.doc.x_apply_opcodes__mutmut_65: survived
+podedit.doc.x_apply_opcodes__mutmut_71: survived
+podedit.doc.x_apply_opcodes__mutmut_72: survived
+podedit.doc.x_apply_opcodes__mutmut_73: survived
+podedit.doc.x_apply_opcodes__mutmut_74: survived
+podedit.doc.x_diff_edit__mutmut_21: survived
+podedit.doc.x_similar__mutmut_6: survived
+podedit.text.x_norm__mutmut_16: survived
+podedit.transcribe.x_whisper_words__mutmut_1: no tests
+podedit.transcribe.x_whisper_words__mutmut_2: no tests
+podedit.transcribe.x_whisper_words__mutmut_3: no tests
+podedit.transcribe.x_whisper_words__mutmut_4: no tests
+podedit.transcribe.x_whisper_words__mutmut_5: no tests
+podedit.transcribe.x_whisper_words__mutmut_6: no tests
+podedit.transcribe.x_whisper_words__mutmut_7: no tests
+podedit.transcribe.x_whisper_words__mutmut_8: no tests
+podedit.transcribe.x_whisper_words__mutmut_9: no tests
+podedit.transcribe.x_whisper_words__mutmut_10: no tests
+podedit.transcribe.x_whisper_words__mutmut_11: no tests
+podedit.transcribe.x_whisper_words__mutmut_12: no tests
+podedit.transcribe.x_whisper_words__mutmut_13: no tests
+podedit.transcribe.x_whisper_words__mutmut_14: no tests
+podedit.transcribe.x_whisper_words__mutmut_15: no tests
+podedit.transcribe.x_whisper_words__mutmut_16: no tests
+podedit.transcribe.x_whisper_words__mutmut_17: no tests
+podedit.transcribe.x_whisper_words__mutmut_18: no tests
+podedit.transcribe.x_whisper_words__mutmut_19: no tests
+podedit.transcribe.x_whisper_words__mutmut_20: no tests
+podedit.transcribe.x_whisper_words__mutmut_21: no tests
+podedit.transcribe.x_whisper_words__mutmut_22: no tests
+podedit.transcribe.x_whisper_words__mutmut_23: no tests
+podedit.transcribe.x_whisper_words__mutmut_24: no tests
+podedit.transcribe.x_whisper_words__mutmut_25: no tests
+podedit.transcribe.x_whisper_words__mutmut_26: no tests
+podedit.transcribe.x_whisper_words__mutmut_27: no tests
+podedit.transcribe.x_whisper_words__mutmut_28: no tests
+podedit.transcribe.x_whisper_words__mutmut_29: no tests
+podedit.transcribe.x_whisper_words__mutmut_30: no tests
+podedit.transcribe.x_whisper_words__mutmut_31: no tests
+podedit.transcribe.x_whisper_words__mutmut_32: no tests
+podedit.transcribe.x_whisper_words__mutmut_33: no tests
+podedit.transcribe.x_whisper_words__mutmut_34: no tests
+podedit.transcribe.x_whisper_words__mutmut_35: no tests
+podedit.transcribe.x_whisper_words__mutmut_36: no tests
+podedit.transcribe.x_whisper_words__mutmut_37: no tests
+podedit.transcribe.x_whisper_words__mutmut_38: no tests
+podedit.transcribe.x_whisper_words__mutmut_39: no tests
+podedit.transcribe.x_whisper_words__mutmut_40: no tests
+podedit.transcribe.x_whisper_words__mutmut_41: no tests
+podedit.transcribe.x_whisper_words__mutmut_42: no tests
+podedit.transcribe.x_whisper_words__mutmut_43: no tests
+podedit.transcribe.x_whisper_words__mutmut_44: no tests
+podedit.transcribe.x_whisper_words__mutmut_45: no tests
+podedit.transcribe.x_whisper_words__mutmut_46: no tests
+podedit.transcribe.x_whisper_words__mutmut_47: no tests
+podedit.transcribe.x_track_info__mutmut_1: no tests
+podedit.transcribe.x_track_info__mutmut_2: no tests
+podedit.transcribe.x_track_info__mutmut_3: no tests
+podedit.transcribe.x_track_info__mutmut_4: no tests
+podedit.transcribe.x_track_info__mutmut_5: no tests
+podedit.transcribe.x_track_info__mutmut_6: no tests
+podedit.transcribe.x_track_info__mutmut_7: no tests
+podedit.transcribe.x_track_info__mutmut_8: no tests
+podedit.transcribe.x_track_info__mutmut_9: no tests
+podedit.transcribe.x_track_info__mutmut_10: no tests
+podedit.transcribe.x_track_info__mutmut_11: no tests
+podedit.transcribe.x_track_info__mutmut_12: no tests
+podedit.transcribe.x_track_info__mutmut_13: no tests
+podedit.transcribe.x_track_info__mutmut_14: no tests
+podedit.transcribe.x_track_info__mutmut_15: no tests
+podedit.transcribe.x_track_info__mutmut_16: no tests
+podedit.transcribe.x_track_info__mutmut_17: no tests
+podedit.transcribe.x_track_info__mutmut_18: no tests
+podedit.transcribe.x_track_info__mutmut_19: no tests
+podedit.transcribe.x_track_info__mutmut_20: no tests
+podedit.transcribe.x_track_info__mutmut_21: no tests
+podedit.transcribe.x_track_info__mutmut_22: no tests
+podedit.transcribe.x_track_info__mutmut_23: no tests
+podedit.transcribe.x_track_info__mutmut_24: no tests
+podedit.transcribe.x_track_info__mutmut_25: no tests
+podedit.transcribe.x_track_info__mutmut_26: no tests
+podedit.transcribe.x_track_info__mutmut_27: no tests
+podedit.transcribe.x_track_info__mutmut_28: no tests
+podedit.transcribe.x_track_info__mutmut_29: no tests
+podedit.transcribe.x_track_info__mutmut_30: no tests
+podedit.transcribe.x_track_info__mutmut_31: no tests
+podedit.transcribe.x_audio_sources__mutmut_3: survived
+podedit.transcribe.x_audio_sources__mutmut_7: survived
+podedit.transcribe.x_audio_sources__mutmut_14: survived
+podedit.transcribe.x_audio_sources__mutmut_15: suspicious
+podedit.transcribe.x_audio_sources__mutmut_17: survived
+podedit.transcribe.x_audio_sources__mutmut_18: survived
+podedit.transcribe.x_audio_sources__mutmut_20: survived
+podedit.transcribe.x_audio_sources__mutmut_22: survived
+podedit.transcribe.x_audio_sources__mutmut_24: survived
+podedit.transcribe.x_mix__mutmut_3: survived
+podedit.transcribe.x_mix__mutmut_5: survived
+podedit.transcribe.x_check_lengths__mutmut_5: survived
+podedit.transcribe.x_cut_grid__mutmut_2: survived
+podedit.transcribe.x_offset_warnings__mutmut_2: survived
+podedit.transcribe.x_offset_warnings__mutmut_4: survived
+podedit.transcribe.x_same_words__mutmut_1: no tests
+podedit.transcribe.x_same_words__mutmut_2: no tests
+podedit.transcribe.x_same_words__mutmut_3: no tests
+podedit.transcribe.x_same_words__mutmut_4: no tests
+podedit.transcribe.x_same_words__mutmut_5: no tests
+podedit.transcribe.x_same_words__mutmut_6: no tests
+podedit.transcribe.x_same_words__mutmut_7: no tests
+podedit.transcribe.x_same_words__mutmut_8: no tests
+podedit.transcribe.x_same_words__mutmut_9: no tests
+podedit.transcribe.x_same_words__mutmut_10: no tests
+podedit.transcribe.x_same_words__mutmut_11: no tests
+podedit.transcribe.x_same_words__mutmut_12: no tests
+podedit.transcribe.x_same_words__mutmut_13: no tests
+podedit.transcribe.x_summary__mutmut_17: survived
+podedit.transcribe.x_summary__mutmut_19: survived
+podedit.splice.x_envelope__mutmut_3: survived
+podedit.splice.x_envelope__mutmut_5: survived
+podedit.splice.x_envelope__mutmut_7: survived
+podedit.splice.x_envelope__mutmut_8: survived
+podedit.splice.x_envelope__mutmut_15: survived
+podedit.splice.x_envelope__mutmut_19: survived
+podedit.splice.x_envelope__mutmut_20: survived
+podedit.splice.x_envelope__mutmut_29: survived
+podedit.splice.x_envelope__mutmut_30: survived
+podedit.splice.x_envelope__mutmut_32: survived
+podedit.splice.x_envelope__mutmut_33: survived
+podedit.splice.x_envelope__mutmut_38: survived
+podedit.splice.x_splice_chunk__mutmut_12: survived
+podedit.splice.x_splice_chunk__mutmut_13: survived
+podedit.splice.x_splice_chunk__mutmut_33: survived
+podedit.splice.x_splice_stream__mutmut_5: survived
+podedit.splice.x_splice_stream__mutmut_11: survived
+podedit.splice.x_splice_stream__mutmut_27: survived
+podedit.splice.x_splice_stream__mutmut_41: survived
+podedit.splice.x_splice_stream__mutmut_47: survived
+podedit.splice.x_splice_stream__mutmut_55: survived
+podedit.splice.x_splice_stream__mutmut_56: survived
+podedit.splice.x_splice_stream__mutmut_60: survived
+podedit.splice.x_splice_stream__mutmut_61: survived
+podedit.splice.x_splice_stream__mutmut_64: survived
+podedit.splice.x_splice_stream__mutmut_66: survived
+podedit.splice.x_splice_stream__mutmut_67: survived

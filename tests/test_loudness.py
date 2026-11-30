@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
@@ -61,6 +62,7 @@ def rms_db(x):
     return 20 * np.log10(np.sqrt(np.mean(x.astype(np.float64) ** 2)))
 
 
+@pytest.mark.ffmpeg
 def test_render_evens_out_people_without_clipping(tmp_path):
     """A loud person and a very quiet one (whose boosted cough would clip) come out at one level, under 0 dBFS."""
     from podedit.paths import Episode
@@ -91,6 +93,7 @@ def test_render_evens_out_people_without_clipping(tmp_path):
     assert rms_db(b[int(0.5 * 48000):int(1.5 * 48000)]) - rms_db(b[int(2.5 * 48000):int(3.5 * 48000)]) > 20
 
 
+@pytest.mark.ffmpeg
 def test_measure_matches_stereo_and_mono_sources(tmp_path):
     """The same speech in a mono and a stereo file measures the same level as it will be mixed."""
     ffmpeg("-f", "lavfi", "-i", "sine=f=400:d=2", str(tmp_path / "m.wav"))

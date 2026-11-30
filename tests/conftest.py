@@ -9,6 +9,10 @@ from hypothesis import HealthCheck, settings
 # Slow pass: HYPOTHESIS_PROFILE=fuzz runs every property test as a long fuzz campaign.
 settings.register_profile("fuzz", max_examples=20_000, deadline=None,
                           suppress_health_check=[HealthCheck.too_slow, HealthCheck.data_too_large])
+# ./mutation: no deadline (mutmut's trampolines and a loaded machine slow tests, and a deadline miss fails the
+# stats run), fixed examples and no example database, so a mutant's verdict doesn't change from run to run.
+settings.register_profile("mutation", deadline=None, derandomize=True, database=None,
+                          suppress_health_check=[HealthCheck.too_slow])
 settings.load_profile(os.environ.get("HYPOTHESIS_PROFILE", "default"))
 
 

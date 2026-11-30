@@ -277,6 +277,7 @@ def mix_command(ep_root: Path, tracks: list[dict], gains: dict[str, float] | Non
     return cmd + ["-filter_complex", graph, "-map", "[a]", "-f", "f32le", "pipe:1"]
 
 
+# pragma: no mutate block -- spawns ffmpeg and writes files; everything below to the end of the file (see CLAUDE.md, Mutation testing)
 def cut_audio(ep: Episode, transcript: dict, plan: EditPlan, dest: Path, normalize: bool = True) -> None:
     ranges = sample_ranges(plan.frames, plan.fps)
     total = int(round(transcript["duration"] * AUDIO_RATE))

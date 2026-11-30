@@ -19,6 +19,7 @@ DEFAULT_MODEL = "mlx-community/whisper-large-v3-turbo"
 FILLER_PROMPT = "Umm, so, uh, I was like, you know, hmm... I mean, uh, yeah. Okay, um, so."
 
 
+# pragma: no mutate start -- stats files and calls the Whisper model (see CLAUDE.md, Mutation testing)
 def cache_key(path: Path, model: str, language: str | None) -> str:
     st = path.stat()
     raw = f"{path.name}|{st.st_size}|{int(st.st_mtime)}|{model}|{language}|{FILLER_PROMPT}"
@@ -35,6 +36,7 @@ def run_whisper(audio: np.ndarray, model: str, language: str | None) -> dict:
     )
 
 
+# pragma: no mutate end
 def whisper_words(result: dict, speaker: str) -> list[dict]:
     words = []
     for seg in result.get("segments", []):
@@ -46,6 +48,7 @@ def whisper_words(result: dict, speaker: str) -> list[dict]:
     return words
 
 
+# pragma: no mutate start -- Whisper model call and its on-disk cache (see CLAUDE.md, Mutation testing)
 def transcribe_track(ep: Episode, path: Path, audio: np.ndarray, model: str, language: str | None) -> list[dict]:
     cache = ep.work_dir / f"whisper-{path.stem}-{cache_key(path, model, language)}.json"
     if cache.is_file():
@@ -57,6 +60,7 @@ def transcribe_track(ep: Episode, path: Path, audio: np.ndarray, model: str, lan
     return words
 
 
+# pragma: no mutate end
 def track_info(p: Probe, ep: Episode, audio_source: bool) -> dict:
     """`audio_source`: this file's sound is used (transcribed and mixed). A person's
     camera file is muted when they also have an audio-only file (their mic)."""
@@ -105,6 +109,7 @@ def check_lengths(probes: list[Probe]) -> list[str]:
     return []
 
 
+# pragma: no mutate start -- lists files and runs ffprobe (see CLAUDE.md, Mutation testing)
 def probe_tracks(ep: Episode) -> list[Probe]:
     paths = find_tracks(ep)
     if not paths:
@@ -115,6 +120,7 @@ def probe_tracks(ep: Episode) -> list[Probe]:
     return probes
 
 
+# pragma: no mutate end
 def cut_grid(probes: list[Probe]):
     """Cuts must fall on video frame boundaries (the highest camera frame rate), else on milliseconds."""
     rates = [p.fps for p in probes if p.has_video and p.fps]
@@ -126,6 +132,7 @@ def offset_warnings(probes: list[Probe]) -> list[str]:
             for p in probes if abs(p.audio_offset) >= 0.01]
 
 
+# pragma: no mutate start -- orchestration (ffmpeg, Whisper) and transcript file reads (see CLAUDE.md, Mutation testing)
 def build(ep: Episode, model: str = DEFAULT_MODEL, language: str | None = "en",
           min_quiet: float = 0.04, quiet_db: float | None = None) -> dict:
     probes = probe_tracks(ep)
@@ -175,11 +182,13 @@ def check_before_run(ep: Episode, model: str, language: str | None, force: bool)
                          "change the words. Re-run with --force to start over (your edits are lost).")
 
 
+# pragma: no mutate end
 def same_words(a: list[dict], b: list[dict]) -> bool:
     key = lambda w: (w["speaker"], w["text"], w["start"], w["end"])  # noqa: E731
     return [key(w) for w in a] == [key(w) for w in b]
 
 
+# pragma: no mutate start -- reads and writes the episode's transcript files (see CLAUDE.md, Mutation testing)
 def carried_over_deletions(ep: Episode, transcript: dict, force: bool) -> set[int] | None:
     """The user's deletions to keep in the regenerated transcript.md, or None for a fresh one."""
     if force or not has_edits(ep):
@@ -204,6 +213,7 @@ def write_outputs(ep: Episode, transcript: dict, force: bool) -> None:
     ep.transcript_md.write_text(original if deleted is None else render_markdown(transcript, ep.name, deleted))
 
 
+# pragma: no mutate end
 def summary(transcript: dict) -> str:
     words, cuts = transcript["words"], transcript["cuts"]
     inner = cuts[1:-1]
