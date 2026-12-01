@@ -1,4 +1,4 @@
-# Mutation baseline: cold ./mutation run, 2026-11-30, mutmut 3.9.0, on the 12 files in pyproject.toml [tool.mutmut].
+# Mutation baseline: cold ./mutation run, 2026-11-30 (re-run after the render.py pragma change), mutmut 3.9.0, on the 12 files in pyproject.toml [tool.mutmut].
 # Per-file scores and reading notes are in CLAUDE.md. Lines: mutant name: status (survived / no tests / suspicious).
 # Show one with: .venv/bin/mutmut show <name>
 podedit.shots.x_choose_shots__mutmut_2: survived
@@ -15,6 +15,7 @@ podedit.media.x_parse_probe__mutmut_73: survived
 podedit.media.x_parse_probe__mutmut_116: survived
 podedit.media.x_offset_filter__mutmut_1: survived
 podedit.media.x_offset_filter__mutmut_5: survived
+podedit.edl.x_describe_problem__mutmut_8: suspicious
 podedit.edl.x_describe_problem__mutmut_21: survived
 podedit.edl.x_describe_problem__mutmut_22: survived
 podedit.edl.x_describe_problem__mutmut_23: survived
@@ -110,6 +111,7 @@ podedit.render.x_plan_edit__mutmut_58: survived
 podedit.render.x_plan_edit__mutmut_60: survived
 podedit.render.x_even__mutmut_5: survived
 podedit.render.x_even__mutmut_6: survived
+podedit.render.x_choose_cameras__mutmut_10: suspicious
 podedit.render.x_choose_cameras__mutmut_19: survived
 podedit.render.x_select_expr__mutmut_3: survived
 podedit.render.xǁGraphǁadd_input__mutmut_3: survived
@@ -272,7 +274,6 @@ podedit.render.x_mix_command__mutmut_72: survived
 podedit.render.x_mix_command__mutmut_73: survived
 podedit.render.x_mix_command__mutmut_74: survived
 podedit.loudness.x_speech_frames__mutmut_8: survived
-podedit.loudness.x_speech_level__mutmut_3: suspicious
 podedit.loudness.x_speech_level__mutmut_6: survived
 podedit.loudness.x_speech_level__mutmut_8: survived
 podedit.loudness.x_speech_level__mutmut_14: survived

@@ -277,8 +277,7 @@ def mix_command(ep_root: Path, tracks: list[dict], gains: dict[str, float] | Non
     return cmd + ["-filter_complex", graph, "-map", "[a]", "-f", "f32le", "pipe:1"]
 
 
-# pragma: no mutate block -- spawns ffmpeg and writes files; everything below to the end of the file (see CLAUDE.md, Mutation testing)
-def cut_audio(ep: Episode, transcript: dict, plan: EditPlan, dest: Path, normalize: bool = True) -> None:
+def cut_audio(ep: Episode, transcript: dict, plan: EditPlan, dest: Path, normalize: bool = True) -> None:  # pragma: no mutate block -- spawns ffmpeg, writes the audio file
     ranges = sample_ranges(plan.frames, plan.fps)
     total = int(round(transcript["duration"] * AUDIO_RATE))
     gains = loudness.track_gains(ep.root, transcript) if normalize else None
@@ -294,7 +293,7 @@ def cut_audio(ep: Episode, transcript: dict, plan: EditPlan, dest: Path, normali
         raise SystemExit("ffmpeg failed while decoding the source audio")
 
 
-def run_ffmpeg(args: list[str], seconds: float, desc: str) -> None:
+def run_ffmpeg(args: list[str], seconds: float, desc: str) -> None:  # pragma: no mutate block -- spawns ffmpeg
     cmd = ["ffmpeg", "-y", "-nostdin", "-hide_banner", "-loglevel", "error", "-progress", "pipe:1", "-nostats"] + args
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True)
     with tqdm(total=round(seconds, 1), unit="s", desc=desc, bar_format="{l_bar}{bar}| {n:.0f}/{total:.0f}s [{elapsed}<{remaining}]") as bar:
@@ -309,13 +308,13 @@ def run_ffmpeg(args: list[str], seconds: float, desc: str) -> None:
         raise SystemExit("ffmpeg failed while rendering (see the error above)")
 
 
-def load_segment(path: Path | None) -> Segment | None:
+def load_segment(path: Path | None) -> Segment | None:  # pragma: no mutate block -- runs ffprobe
     return Segment(path, probe(path)) if path else None
 
 
 def render(ep: Episode, transcript: dict, plan: EditPlan, *, layout: str, camera: str | None, intro: Path | None,
            outro: Path | None, cover: Path | None, fast: bool, min_shot: float = shots.MIN_SHOT,
-           normalize: bool = True) -> Path:
+           normalize: bool = True) -> Path:  # pragma: no mutate block -- runs ffmpeg, writes the output files
     ep.output_dir.mkdir(exist_ok=True)
     audio_file = ep.work_dir / "edited-audio.f32"
     cut_audio(ep, transcript, plan, audio_file, normalize)

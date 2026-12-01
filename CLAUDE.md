@@ -23,12 +23,14 @@ Transcript-driven podcast video editor. User docs: README.md (workflow, folder c
 
 `./mutation` runs mutmut (config: `[tool.mutmut]` in pyproject.toml, which lists the mutated files and why the rest
 are excluded). Incremental: only mutants whose function or covering tests changed are re-run; `rm -rf reports/mutation`
-for a cold run (~33 min on a busy machine). Output: `reports/mutation/summary.txt` (per-file), `results.txt` (every
+for a cold run (7.5 min quiet, ~33 min with other jobs running). Output: `reports/mutation/summary.txt` (per-file), `results.txt` (every
 mutant); `.venv/bin/mutmut show <name>` prints one. The sandbox is `reports/mutation/mutants/` (gitignored).
 
 - Safety: `./mutation` sets `PODEDIT_HOME` to an empty temp dir, conftest redirects every test, and `paths.py` is
   never mutated. Don't add `paths.py` or `cli.py` to the list.
-- I/O inside mutated files (ffmpeg/ffprobe, Whisper, episode files) sits in `# pragma: no mutate` regions;
+- I/O inside mutated files (ffmpeg/ffprobe, Whisper, episode files) sits in `# pragma: no mutate` regions
+  (render.py: `# pragma: no mutate block` after each I/O def's colon, which excludes that one function, so a
+  function added later is still mutated);
   tests marked `@pytest.mark.ffmpeg` (encode/decode, slow) are skipped. Mark new tests that run ffmpeg the same way.
 - `HYPOTHESIS_PROFILE=mutation` (set by the script): no deadline (trampolines + load blew the 200 ms deadline and
   aborted the stats run), derandomized and no example DB, so verdicts are repeatable.
@@ -36,17 +38,19 @@ mutant); `.venv/bin/mutmut show <name>` prints one. The sandbox is `reports/muta
 - Compare per-file scores and the survivor list in `mutation-baseline.txt`, not the composite. A scoped run says
   nothing about code edited after it.
 
-**Baseline 2026-11-30**, cold, mutmut 3.9.0, 2,740 mutants on the 12 files below (83.3% composite, list-dependent):
+**Baseline 2026-11-30**, cold, mutmut 3.9.0, 2,740 mutants on the 12 files below (83.2% composite, list-dependent). Re-run cold after the render.py pragmas
+moved onto each I/O def: same mutants and survivors; only which mutant came out "suspicious" (flaky under load)
+moved, so treat a one-point move from a suspicious mutant as noise:
 
 | file | score | mutants | survived | no tests | timeout |
 |---|---|---|---|---|---|
 | align.py | 93.1% | 204 | 14 | 0 | 4 |
 | analysis.py | 90.9% | 439 | 40 | 0 | 0 |
 | doc.py | 87.8% | 368 | 45 | 0 | 0 |
-| edl.py | 95.8% | 286 | 12 | 0 | 4 |
-| loudness.py | 89.6% | 67 | 6 (+1 suspicious) | 0 | 0 |
+| edl.py | 95.5% | 286 | 12 (+1 suspicious) | 0 | 4 |
+| loudness.py | 91.0% | 67 | 6 | 0 | 0 |
 | media.py | 95.3% | 171 | 8 | 0 | 0 |
-| render.py | 69.6% | 624 | 190 | 0 | 0 |
+| render.py | 69.4% | 624 | 190 (+1 suspicious) | 0 | 0 |
 | shots.py | 95.7% | 141 | 6 | 0 | 0 |
 | splice.py | 83.0% | 159 | 27 | 0 | 0 |
 | text.py | 94.1% | 17 | 1 | 0 | 0 |

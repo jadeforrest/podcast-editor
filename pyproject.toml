@@ -13,7 +13,7 @@
 # - paths.py: the episode folder layout and $PODEDIT_HOME lookup. A mutant here could aim a test at the real
 #   episodes in ~/Movies/podcast-editor, so it is never mutated.
 # - Inside mutated files, functions that run ffmpeg/ffprobe, call Whisper, or read/write episode files sit inside
-#   `# pragma: no mutate` regions (render.cut_audio onward, media.probe/decode_audio, loudness.measure/track_gains,
+#   `# pragma: no mutate` regions (render.cut_audio/run_ffmpeg/load_segment/render, media.probe/decode_audio, loudness.measure/track_gains,
 #   transcribe.build and its file/model helpers). Their only tests are the ffmpeg-marked ones skipped below, so
 #   their mutants would measure nothing but "no tests".
 source_paths = ["podedit"]
