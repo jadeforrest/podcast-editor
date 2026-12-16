@@ -7,4 +7,8 @@ if [[ ! -x "$here/.venv/bin/python" ]]; then
   python3.12 -m venv "$here/.venv"
   "$here/.venv/bin/pip" install -q -r "$here/requirements.txt"
 fi
+# `python -m` looks for podedit in the current directory, so point it at this
+# checkout: pod then works from any folder, and relative paths in "$@" still
+# resolve against the caller's directory.
+export PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}"
 exec "$here/.venv/bin/python" -m podedit.cli "$@"
